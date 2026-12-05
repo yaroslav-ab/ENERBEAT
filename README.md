@@ -2,13 +2,13 @@
 
 Одностраничный сайт на Flutter Web: логотип и фото коллектива, «О нас», афиша (номера и костюмы с полноэкранным просмотром), «Этно», «Дюна», дополнительная информация, стоимость, Instagram и QR-код.
 
-Сайт: https://<логин>.github.io/enerbeat-site/
+Сайт: https://yaroslav-ab.github.io/ENERBEAT/
 
 ## Сборка
 
 ```
 flutter pub get
-flutter build web --release --no-web-resources-cdn --base-href /enerbeat-site/
+flutter build web --release --no-web-resources-cdn --base-href /ENERBEAT/
 ```
 
 Готовые файлы — в `build/web`, они публикуются в ветку `gh-pages`.
