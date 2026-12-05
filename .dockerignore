@@ -1,6 +1,7 @@
 build/
 .dart_tool/
-.git/
-.claude/
 .idea/
+.vscode/
+.git/
 *.iml
+.claude/
