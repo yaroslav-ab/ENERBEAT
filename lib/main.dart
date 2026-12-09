@@ -85,7 +85,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final r = R(context);
-    final gap = SizedBox(height: r.wide ? 72 : 48);
+    final gap = SizedBox(height: r.wide ? 170 : 110);
 
     return Scaffold(
       body: ScrollScope(
@@ -100,12 +100,13 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     const HeroSection(),
                     const AboutSection(),
-                    SizedBox(height: r.wide ? 0 : 12),
+                    SizedBox(height: r.wide ? 90 : 60),
                     const AfishaSection(),
                     gap,
                     const StorySection(
+                      index: '03',
                       title: 'ЭТНО',
-                      text: 'ритм, вдохновлённый культурным наследием. традиции в современном звучании',
+                      text: 'ритм, вдохновлённый культурным наследием. Традиции в современном звучании',
                       photos: [
                         'assets/img/b4_199.jpg',
                         'assets/img/b4_206.jpg',
@@ -115,6 +116,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                     gap,
                     const StorySection(
+                      index: '04',
                       title: 'ДЮНА',
                       text: 'музыка, в которой оживает дыхание пустыни',
                       photos: [
@@ -124,13 +126,13 @@ class _HomePageState extends State<HomePage> {
                         'assets/img/b5_292.jpg',
                       ],
                     ),
-                    SizedBox(height: r.wide ? 32 : 22),
+                    SizedBox(height: r.wide ? 90 : 60),
                     DownArrow(onTap: () => _scrollTo(_extraKey)),
-                    SizedBox(height: r.wide ? 28 : 20),
+                    SizedBox(height: r.wide ? 80 : 50),
                     ExtraSection(key: _extraKey),
-                    SizedBox(height: r.wide ? 32 : 22),
+                    SizedBox(height: r.wide ? 70 : 50),
                     DownArrow(onTap: () => _scrollTo(_finaleKey)),
-                    SizedBox(height: r.wide ? 36 : 24),
+                    SizedBox(height: r.wide ? 110 : 70),
                     FinaleSection(key: _finaleKey),
                   ],
                 ),

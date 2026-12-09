@@ -36,10 +36,12 @@ class ExtraSection extends StatelessWidget {
       max: 900,
       child: Column(
         children: [
+          const Reveal(child: Eyebrow('05', 'ещё о нас', center: true)),
+          SizedBox(height: r.wide ? 44 : 30),
           item('КОЛЛАБОРАЦИИ С ТАНЦОРАМИ',
               'создаём совместные постановки, объединяющие барабанный ритм, хореографию и движение', 0),
           Padding(
-            padding: EdgeInsets.symmetric(vertical: r.wide ? 36 : 26),
+            padding: EdgeInsets.symmetric(vertical: r.wide ? 44 : 32),
             child: Reveal(child: Container(width: 64, height: 1.5, color: C.gold)),
           ),
           item('ИНДИВИДУАЛЬНЫЕ НОМЕРА',
