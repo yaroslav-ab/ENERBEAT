@@ -5,13 +5,11 @@ import '../theme.dart';
 
 /// Блоки 4 и 5: крупный заголовок, описание, справа фото с бордовой стрелкой.
 class StorySection extends StatelessWidget {
-  final String index;
   final String title;
   final String text;
   final List<String> photos;
   const StorySection({
     super.key,
-    required this.index,
     required this.title,
     required this.text,
     required this.photos,
@@ -24,10 +22,7 @@ class StorySection extends StatelessWidget {
     final copy = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Reveal(child: Eyebrow(index, title.toLowerCase())),
-        const SizedBox(height: 18),
         Reveal(
-          delay: const Duration(milliseconds: 100),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

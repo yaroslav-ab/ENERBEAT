@@ -78,32 +78,6 @@ class Frame extends StatelessWidget {
   }
 }
 
-/// Маленькая надпись над заголовком: «02 — афиша».
-class Eyebrow extends StatelessWidget {
-  final String index;
-  final String label;
-  final bool center;
-  const Eyebrow(this.index, this.label, {super.key, this.center = false});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: center ? MainAxisAlignment.center : MainAxisAlignment.start,
-      children: [
-        Text(index, style: body(12, color: C.gold, weight: 800, spacing: 2)),
-        Container(
-          width: 28,
-          height: 1,
-          margin: const EdgeInsets.symmetric(horizontal: 10),
-          color: C.gold,
-        ),
-        Text(label, style: body(12, color: C.muted, weight: 600, spacing: 2)),
-      ],
-    );
-  }
-}
-
 /// Позволяет листать горизонтальные галереи мышью на ПК.
 class DragEverywhere extends MaterialScrollBehavior {
   const DragEverywhere();

@@ -40,10 +40,7 @@ class _AfishaSectionState extends State<AfishaSection> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Reveal(child: Eyebrow('02', 'афиша')),
-              const SizedBox(height: 18),
               Reveal(
-                delay: const Duration(milliseconds: 100),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -224,7 +221,7 @@ class _NumbersCarouselState extends State<_NumbersCarousel> {
                                 FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(_numbers[p % n],
-                                      style: display(r.fluid(52, 124), height: 1.1)),
+                                      style: body(r.fluid(52, 124), weight: 500, height: 1.1)),
                                 ),
                               ],
                             ),
