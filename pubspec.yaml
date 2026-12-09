@@ -23,5 +23,11 @@ flutter:
     - family: Manrope
       fonts:
         - asset: assets/fonts/Manrope.ttf
+    - family: Playfair
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay.ttf
+    - family: Jost
+      fonts:
+        - asset: assets/fonts/Jost.ttf
 dev_dependencies:
   flutter_lints: 5.0.0

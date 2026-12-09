@@ -26,7 +26,7 @@ class ExtraSection extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 560),
                 child: Text(text,
                     textAlign: TextAlign.center,
-                    style: body(r.fluid(16, 19), color: C.muted, weight: 500)),
+                    style: caption(r.fluid(15.5, 18))),
               ),
             ],
           ),

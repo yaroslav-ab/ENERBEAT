@@ -105,7 +105,7 @@ class _HomePageState extends State<HomePage> {
                     gap,
                     const StorySection(
                       title: 'ЭТНО',
-                      text: 'ритм, вдохновлённый культурным наследием. Традиции в современном звучании',
+                      text: 'ритм, вдохновлённый культурным наследием, традиции в современном звучании',
                       photos: [
                         'assets/img/b4_199.jpg',
                         'assets/img/b4_206.jpg',

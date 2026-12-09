@@ -39,6 +39,36 @@ TextStyle body(double size,
       fontVariations: [FontVariation('wght', weight)],
     );
 
+/// Выразительная антиква для названий номеров в афише.
+TextStyle serif(double size,
+        {Color color = C.ink,
+        double weight = 500,
+        double height = 1.1,
+        double spacing = 0}) =>
+    TextStyle(
+      fontFamily: 'Playfair',
+      fontSize: size,
+      color: color,
+      height: height,
+      letterSpacing: spacing,
+      fontVariations: [FontVariation('wght', weight)],
+    );
+
+/// Лёгкий и спокойный шрифт для описаний номеров.
+TextStyle caption(double size,
+        {Color? color,
+        double weight = 400,
+        double height = 1.6,
+        double spacing = 0.25}) =>
+    TextStyle(
+      fontFamily: 'Jost',
+      fontSize: size,
+      color: color ?? C.ink.withValues(alpha: 0.58),
+      height: height,
+      letterSpacing: spacing,
+      fontVariations: [FontVariation('wght', weight)],
+    );
+
 /// Адаптивные размеры.
 class R {
   final double w;

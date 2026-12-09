@@ -212,18 +212,12 @@ class _NumbersCarouselState extends State<_NumbersCarousel> {
                           scale: 1 - a * 0.12,
                           child: Padding(
                             padding: EdgeInsets.symmetric(horizontal: r.gutter),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text((p % n + 1).toString().padLeft(2, '0'),
-                                    style: body(13, color: C.gold, weight: 800, spacing: 3)),
-                                const SizedBox(height: 10),
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(_numbers[p % n],
-                                      style: body(r.fluid(52, 124), weight: 500, height: 1.1)),
-                                ),
-                              ],
+                            child: Center(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(_numbers[p % n],
+                                    style: serif(r.fluid(52, 124), weight: 500, height: 1.1)),
+                              ),
                             ),
                           ),
                         ),

@@ -37,7 +37,7 @@ class StorySection extends StatelessWidget {
           delay: const Duration(milliseconds: 220),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
-            child: Text(text, style: body(r.fluid(17, 22), weight: 500, color: C.ink)),
+            child: Text(text, style: caption(r.fluid(16, 19))),
           ),
         ),
       ],
