@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../motion.dart';
+import '../photo_viewer.dart';
 import '../theme.dart';
 
 /// Блоки 4 и 5: крупный заголовок, описание, справа фото с бордовой стрелкой.
@@ -122,33 +123,51 @@ class _PhotoStepperState extends State<PhotoStepper> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 900),
-                switchInCurve: Curves.easeOutCubic,
-                switchOutCurve: Curves.easeInCubic,
-                layoutBuilder: (current, previous) =>
-                    Stack(fit: StackFit.expand, children: [...previous, if (current != null) current]),
-                transitionBuilder: (child, a) {
-                  final incoming = child.key == ValueKey(_i);
-                  return FadeTransition(
-                    opacity: a,
-                    child: SlideTransition(
-                      position: Tween(
-                        begin: Offset((incoming ? 0.08 : -0.08) * _dir, 0),
-                        end: Offset.zero,
-                      ).animate(a),
-                      child: ScaleTransition(
-                        scale: Tween(begin: 1.08, end: 1.0).animate(a),
-                        child: child,
+              Positioned.fill(
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.zoomIn,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => openPhotoViewer(
+                      context,
+                      photos: widget.photos,
+                      initialIndex: _i,
+                      onIndexChanged: (idx) {
+                        if (mounted && idx != _i) {
+                          setState(() => _i = idx);
+                        }
+                      },
+                    ),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 900),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      layoutBuilder: (current, previous) =>
+                          Stack(fit: StackFit.expand, children: [...previous, if (current != null) current]),
+                      transitionBuilder: (child, a) {
+                        final incoming = child.key == ValueKey(_i);
+                        return FadeTransition(
+                          opacity: a,
+                          child: SlideTransition(
+                            position: Tween(
+                              begin: Offset((incoming ? 0.08 : -0.08) * _dir, 0),
+                              end: Offset.zero,
+                            ).animate(a),
+                            child: ScaleTransition(
+                              scale: Tween(begin: 1.08, end: 1.0).animate(a),
+                              child: child,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Image.asset(
+                        widget.photos[_i],
+                        key: ValueKey(_i),
+                        fit: BoxFit.cover,
+                        alignment: const Alignment(0, -0.35),
                       ),
                     ),
-                  );
-                },
-                child: Image.asset(
-                  widget.photos[_i],
-                  key: ValueKey(_i),
-                  fit: BoxFit.cover,
-                  alignment: const Alignment(0, -0.35),
+                  ),
                 ),
               ),
               // лёгкое затемнение снизу для счётчика

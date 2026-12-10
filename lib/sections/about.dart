@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../motion.dart';
+import '../photo_viewer.dart';
 import '../theme.dart';
 
 /// Блок 2: «ENERBEAT —» + описание, справа фото барабанов.
@@ -69,8 +70,18 @@ class AboutSection extends StatelessWidget {
                   topRight: Radius.circular(14),
                   bottomLeft: Radius.circular(14),
                 ),
-                child: Image.asset('assets/img/b2_drum.jpg',
-                    fit: BoxFit.cover, alignment: const Alignment(0.55, 0)),
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.zoomIn,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => openPhotoViewer(
+                      context,
+                      photos: const ['assets/img/b2_drum.jpg'],
+                    ),
+                    child: Image.asset('assets/img/b2_drum.jpg',
+                        fit: BoxFit.cover, alignment: const Alignment(0.55, 0)),
+                  ),
+                ),
               ),
             ),
           ],

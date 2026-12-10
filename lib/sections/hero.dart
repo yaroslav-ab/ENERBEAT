@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../motion.dart';
+import '../photo_viewer.dart';
 import '../theme.dart';
 
 /// Блок 1: логотип, подзаголовок, большое фото коллектива с параллаксом.
@@ -101,8 +102,16 @@ class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStat
         SizedBox(
           height: photoH,
           width: double.infinity,
-          child: ClipRect(
-            child: AnimatedBuilder(
+          child: MouseRegion(
+            cursor: SystemMouseCursors.zoomIn,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => openPhotoViewer(
+                context,
+                photos: const ['assets/img/b1_038.jpg'],
+              ),
+              child: ClipRect(
+                child: AnimatedBuilder(
               animation: Listenable.merge([sc, _intro]),
               builder: (context, _) {
                 final off = sc.hasClients ? sc.offset : 0.0;
@@ -148,6 +157,8 @@ class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStat
             ),
           ),
         ),
+      ),
+    ),
       ],
     );
   }

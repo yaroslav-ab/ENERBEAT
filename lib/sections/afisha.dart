@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../motion.dart';
+import '../photo_viewer.dart';
 import '../theme.dart';
 
 const _numbers = ['ирландский', 'майкл джексон', 'дабстеп', 'сафридуо', 'гусары', 'этно', 'дюна'];
@@ -293,20 +293,15 @@ class _CostumesCarouselState extends State<_CostumesCarousel> {
       _go(page - current);
       return;
     }
-    Navigator.of(context).push(PageRouteBuilder(
-      opaque: false,
-      transitionDuration: const Duration(milliseconds: 520),
-      reverseTransitionDuration: const Duration(milliseconds: 420),
-      pageBuilder: (_, a, __) => FadeTransition(
-        opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
-        child: CostumeViewer(
-          initialPage: page,
-          onPage: (p) {
-            if (_pc!.hasClients) _pc!.jumpToPage(p);
-          },
-        ),
-      ),
-    ));
+    openPhotoViewer(
+      context,
+      photos: costumes,
+      initialPage: page,
+      onPage: (p) {
+        if (_pc!.hasClients) _pc!.jumpToPage(p);
+      },
+      heroTagBuilder: (p) => 'costume_$p',
+    );
   }
 
   @override
@@ -373,136 +368,6 @@ class _CostumesCarouselState extends State<_CostumesCarousel> {
         Text('нажмите на фото, чтобы рассмотреть',
             style: body(12, color: C.muted, weight: 500, spacing: 1)),
       ],
-    );
-  }
-}
-
-/// Полноэкранный просмотр костюмов: свайпы, крестик, стрелки и Esc на ПК.
-class CostumeViewer extends StatefulWidget {
-  final int initialPage;
-  final ValueChanged<int> onPage;
-  const CostumeViewer({super.key, required this.initialPage, required this.onPage});
-
-  @override
-  State<CostumeViewer> createState() => _CostumeViewerState();
-}
-
-class _CostumeViewerState extends State<CostumeViewer> {
-  late final _pc = PageController(initialPage: widget.initialPage);
-  late int _page = widget.initialPage;
-  final _focus = FocusNode();
-
-  @override
-  void dispose() {
-    _pc.dispose();
-    _focus.dispose();
-    super.dispose();
-  }
-
-  void _go(int d) => _pc.animateToPage(_page + d,
-      duration: const Duration(milliseconds: 500), curve: Curves.easeInOutCubic);
-
-  @override
-  Widget build(BuildContext context) {
-    final r = R(context);
-    final n = costumes.length;
-    return KeyboardListener(
-      focusNode: _focus,
-      autofocus: true,
-      onKeyEvent: (e) {
-        if (e is! KeyDownEvent) return;
-        if (e.logicalKey == LogicalKeyboardKey.escape) Navigator.of(context).pop();
-        if (e.logicalKey == LogicalKeyboardKey.arrowRight) _go(1);
-        if (e.logicalKey == LogicalKeyboardKey.arrowLeft) _go(-1);
-      },
-      child: Material(
-        type: MaterialType.transparency,
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-                child: const ColoredBox(color: Color(0xF0FFFFFF)),
-              ),
-            ),
-            Positioned.fill(
-              child: ScrollConfiguration(
-                behavior: const DragEverywhere(),
-                child: PageView.builder(
-                  controller: _pc,
-                  itemCount: _loop,
-                  onPageChanged: (p) {
-                    setState(() => _page = p);
-                    widget.onPage(p);
-                  },
-                  itemBuilder: (context, p) => Padding(
-                    padding: EdgeInsets.fromLTRB(
-                        r.wide ? 110 : 12, r.wide ? 70 : 76, r.wide ? 110 : 12, r.wide ? 50 : 60),
-                    child: Center(
-                      child: Hero(
-                        tag: 'costume_$p',
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(14),
-                          child: Image.asset(costumes[p % n], fit: BoxFit.contain),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              left: r.wide ? 40 : 20,
-              top: r.wide ? 30 : 22,
-              child: Text(
-                '${(_page % n + 1).toString().padLeft(2, '0')} / ${n.toString().padLeft(2, '0')}',
-                style: display(r.wide ? 20 : 16, spacing: 1),
-              ),
-            ),
-            Positioned(
-              right: r.wide ? 30 : 12,
-              top: r.wide ? 20 : 10,
-              child: Pressable(
-                onTap: () => Navigator.of(context).pop(),
-                label: 'Закрыть',
-                child: Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: C.line),
-                    boxShadow: [
-                      BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 16),
-                    ],
-                  ),
-                  child: const Icon(Icons.close_rounded, color: C.ink, size: 24),
-                ),
-              ),
-            ),
-            if (r.wide) ...[
-              Positioned(
-                left: 36,
-                top: 0,
-                bottom: 0,
-                child: Center(child: GhostArrow(onTap: () => _go(-1), forward: false)),
-              ),
-              Positioned(
-                right: 36,
-                top: 0,
-                bottom: 0,
-                child: Center(child: GhostArrow(onTap: () => _go(1), forward: true)),
-              ),
-            ],
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: r.wide ? 18 : 22,
-              child: Center(child: Dots(count: n, index: _page % n)),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
